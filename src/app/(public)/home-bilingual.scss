@@ -1,0 +1,3695 @@
+.tk-home {
+  --tk-navy: #06265f;
+  --tk-deep: #03183f;
+  --tk-blue: #0c4b9b;
+  --tk-gold: #f4b323;
+  --tk-gold-light: #ffdc76;
+  --tk-white: #fff;
+  --tk-ink: #10254c;
+  color: var(--tk-ink);
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+.tk-home * { box-sizing: border-box; }
+.tk-home a { text-decoration: none; }
+.tk-topbar {
+  min-height: 30px; padding: 7px 4%; display: flex; justify-content: space-between;
+  gap: 12px; background: var(--tk-deep); color: #fff; font-size: 11px;
+}
+.tk-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(0, 20, 60, 0.10);
+
+  min-height: 88px; padding: 10px 3%; display: flex; align-items: center;
+  justify-content: space-between; gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  box-shadow: 0 3px 16px #001b4a20;
+}
+.tk-brand { display: flex; align-items: center; gap: 10px; min-width: 245px; color: var(--tk-navy); }
+.tk-brand img { object-fit: contain; }
+.tk-brand-text { display: flex; flex-direction: column; }
+.tk-brand-text strong { font-family: Georgia, serif; font-size: 19px; line-height: 1.1; }
+.tk-brand-text small { color: #9b7419; font-family: Georgia, serif; font-style: italic; font-size: 11px; margin-top: 5px; }
+.tk-nav { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1.5vw, 23px); }
+.tk-nav a { color: var(--tk-navy); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.tk-nav a:hover { color: #c58a08; }
+.tk-header-actions { display: flex; align-items: center; gap: 9px; }
+.tk-language { display: flex; align-items: center; gap: 5px; border: 1px solid #d8deea; padding: 7px 9px; border-radius: 20px; font-size: 12px; }
+.tk-language button { border: 0; background: transparent; color: #667085; cursor: pointer; font-weight: 700; padding: 2px; }
+.tk-language button.active { color: var(--tk-navy); }
+.tk-login, .tk-register { border-radius: 24px; padding: 11px 17px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.tk-login { border: 1px solid var(--tk-navy); color: var(--tk-navy); }
+.tk-register { background: linear-gradient(120deg, #f9d35e, #d99409); color: #17213b; }
+.tk-hero {
+  min-height: 390px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center;
+  padding: 48px 6%; color: #fff; position: relative; isolation: isolate;
+  background: radial-gradient(ellipse at 78% 30%, #1267bb 0, transparent 40%), linear-gradient(115deg, #031943, #06458e 65%, #031943);
+}
+.tk-hero::before { content: ""; position: absolute; inset: auto 0 0; height: 12px; background: linear-gradient(90deg, #f5b72b, #fff0a9, #d38b09); z-index: -1; }
+.tk-hero-content { max-width: 650px; position: relative; z-index: 2; }
+.tk-eyebrow { display: inline-block; border-radius: 30px; padding: 9px 18px; background: linear-gradient(90deg, #f4b323, #ffe08a); color: #142342; font-size: 12px; font-weight: 800; }
+.tk-hero h1 { margin: 17px 0 12px; font: 700 clamp(38px, 5vw, 62px)/1.06 Georgia, serif; letter-spacing: -.8px; }
+.tk-hero h1 span { display: block; color: #ffd35f; }
+.tk-hero-content > p { max-width: 540px; font-size: 16px; line-height: 1.65; color: #e4edff; }
+.tk-hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 25px; }
+.tk-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border-radius: 30px; padding: 13px 22px; font-size: 13px; font-weight: 800; transition: transform .2s, box-shadow .2s; }
+.tk-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #0003; }
+.tk-button-gold { background: linear-gradient(110deg, #ffdc72, #e6a20d); color: #172342; }
+.tk-button-outline { border: 1px solid #fff; color: #fff; }
+.tk-hero-visual { min-height: 285px; display: grid; place-items: center; position: relative; }
+.tk-globe { width: clamp(190px, 24vw, 300px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: clamp(100px, 15vw, 180px); background: radial-gradient(circle at 35% 30%, #fff 0, #cce7ff 15%, #3d9ce8 48%, #07519c 72%, #031a49 100%); box-shadow: 0 0 55px #80c5ff75, inset -20px -25px 40px #00163d88; }
+.tk-hero-visual-text { position: absolute; display: flex; flex-direction: column; align-items: center; color: white; text-shadow: 0 2px 8px #001b49; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+.tk-hero-visual-text strong { font: 700 26px Georgia, serif; color: #ffdc76; }
+.tk-orbit { position: absolute; width: 110%; height: 50%; border: 2px solid #f6c34e99; border-radius: 50%; transform: rotate(-22deg); }
+.tk-orbit-two { transform: rotate(55deg); border-color: #fff7; }
+.tk-advantages { margin: -1px auto 0; width: 94%; min-height: 84px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: white; border-radius: 13px; box-shadow: 0 5px 24px #001b4a1c; position: relative; z-index: 2; }
+.tk-advantage { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 10px; border-right: 1px solid #e4e7ee; color: var(--tk-navy); font-size: 12px; font-weight: 700; }
+.tk-advantage:last-child { border: 0; }
+.tk-advantage > span { font-size: 27px; }
+.tk-section { padding: 58px 4%; }
+.tk-section-heading { display: flex; align-items: center; justify-content: center; gap: 20px; text-align: center; margin: 0 auto 30px; }
+.tk-section-heading > span { width: min(13vw, 130px); height: 2px; background: #dca323; }
+.tk-section-heading h2 { color: var(--tk-navy); font: 700 clamp(25px, 3vw, 34px) Georgia, serif; margin: 0 0 7px; }
+.tk-section-heading p { color: #45536d; margin: 0; font-size: 13px; }
+.tk-course-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
+.tk-course-card { min-height: 190px; border-radius: 13px; padding: 17px; color: white; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; box-shadow: 0 5px 14px #001b4a1b; transition: transform .2s; }
+.tk-course-card:hover { transform: translateY(-5px); }
+.tk-course-card::before { content: ""; position: absolute; inset: 0; opacity: .95; z-index: 0; }
+.tk-course-card > * { position: relative; z-index: 1; }
+.course-english::before { background: linear-gradient(150deg, #5ba8e7, #063e83); }
+.course-business::before { background: linear-gradient(150deg, #b6a8a1, #173c64); }
+.course-academic::before { background: linear-gradient(150deg, #62a77c, #075b3e); }
+.course-computer::before { background: linear-gradient(150deg, #7b8de1, #25176d); }
+.course-arts::before { background: linear-gradient(150deg, #f8c84b, #bd7200); }
+.tk-course-symbol { font-size: 42px; margin-bottom: auto; filter: drop-shadow(0 2px 5px #001b4a66); }
+.tk-course-card strong { font-size: 15px; margin-bottom: 5px; }
+.tk-course-card small { font-size: 11px; color: #f4f6ff; }
+.tk-course-arrow { position: absolute; right: 13px; bottom: 15px; border-radius: 50%; width: 27px; height: 27px; display: grid; place-items: center; background: #fff; color: var(--tk-navy); font-size: 17px; }
+.tk-centres-link { text-align: center; margin-top: 25px; }
+.tk-centres-link a { color: var(--tk-navy); font-weight: 800; font-size: 13px; border-bottom: 2px solid var(--tk-gold); padding-bottom: 5px; }
+.tk-pedagogy { padding: 48px 6%; display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; color: #fff; background: linear-gradient(110deg, #031943, #0750a1 75%, #06265f); }
+.tk-kicker { color: #f6c64c; font-size: 10px; letter-spacing: 2px; font-weight: 800; }
+.tk-pedagogy h2 { font: 700 34px Georgia, serif; margin: 10px 0; }
+.tk-pedagogy-intro p { color: #e1eaff; line-height: 1.6; max-width: 490px; font-size: 14px; }
+.tk-pedagogy-intro .tk-button { margin-top: 12px; }
+.tk-pedagogy-points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; border-left: 2px solid #e9b52e; padding-left: 28px; }
+.tk-pedagogy-points div { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 12px; }
+.tk-pedagogy-points span { width: 60px; height: 60px; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; font-size: 27px; }
+.tk-centres { background: #f8faff; }
+.tk-centres-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+.tk-centre-card { min-height: 175px; padding: 22px; border-radius: 12px; background: #fff; color: var(--tk-ink); border: 1px solid #e8edf5; box-shadow: 0 5px 18px #0b28500d; position: relative; transition: transform .2s, box-shadow .2s; }
+.tk-centre-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px #0b28501a; }
+.tk-centre-number { color: #c18a13; font: 700 25px Georgia, serif; }
+.tk-centre-card h3 { color: var(--tk-navy); font: 700 17px Georgia, serif; margin: 12px 0 7px; }
+.tk-centre-card p { color: #59667d; font-size: 12px; line-height: 1.55; margin: 0; }
+.tk-centre-more { position: absolute; right: 17px; bottom: 14px; color: #c18a13; font-size: 22px; }
+.tk-registration { padding: 38px 4%; text-align: center; }
+.tk-registration h2 { color: var(--tk-navy); font: 700 25px Georgia, serif; margin: 0 0 25px; }
+.tk-steps { display: flex; align-items: center; justify-content: space-between; gap: 15px; max-width: 1200px; margin: auto; }
+.tk-steps > div { display: flex; align-items: center; gap: 12px; text-align: left; }
+.tk-steps > div > span { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(130deg, #ffe17d, #d99a0b); color: #fff; font-weight: 900; font-size: 20px; }
+.tk-steps p { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--tk-navy); }
+.tk-steps small { color: #68748a; font-size: 10px; }
+.tk-steps > b { color: #d8a326; font-size: 25px; }
+.tk-contact-banner { padding: 30px 5%; display: flex; align-items: center; justify-content: space-between; gap: 25px; color: #fff; background: linear-gradient(100deg, #031943, #0753a7); }
+.tk-contact-banner h2 { font: 700 23px Georgia, serif; margin: 0 0 7px; }
+.tk-contact-banner p { color: #e2ebff; font-size: 13px; margin: 0; }
+.tk-footer { background: #031536; color: #fff; }
+.tk-footer-main { padding: 35px 4%; display: grid; grid-template-columns: 1.5fr 1.4fr .8fr .7fr; gap: 25px; }
+.tk-footer-brand { display: flex; align-items: center; gap: 12px; }
+.tk-footer-brand img { object-fit: contain; }
+.tk-footer-brand div { display: flex; flex-direction: column; gap: 7px; }
+.tk-footer-brand strong { font: 700 17px Georgia, serif; }
+.tk-footer-brand small, .tk-footer-bottom strong { color: #f5c64d; font: italic 11px Georgia, serif; }
+.tk-footer-main > div:not(.tk-footer-brand) { display: flex; flex-direction: column; gap: 10px; font-size: 11px; }
+.tk-footer-main > div > strong { color: #f5c64d; font: 700 16px Georgia, serif; margin-bottom: 4px; }
+.tk-footer-main a, .tk-footer-main span { color: #e4ebf9; font-size: 11px; }
+.tk-footer-main a:hover { color: #f5c64d; }
+.tk-footer-bottom { border-top: 1px solid #ffffff30; padding: 15px 4%; display: flex; justify-content: space-between; gap: 15px; font-size: 10px; color: #dce5f7; }
+@media (max-width: 1050px) {
+  .tk-header { flex-wrap: wrap; }
+  .tk-nav { order: 3; width: 100%; padding: 10px 0 3px; }
+  .tk-course-grid { grid-template-columns: repeat(3, 1fr); }
+  .tk-centres-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px) {
+  .tk-topbar { justify-content: center; text-align: center; }
+  .tk-topbar span:last-child { display: none; }
+  .tk-header { padding: 12px 4%; }
+  .tk-brand { min-width: 0; }
+  .tk-brand img { width: 55px; height: 55px; }
+  .tk-brand-text strong { font-size: 14px; }
+  .tk-brand-text small { font-size: 9px; }
+  .tk-header-actions { gap: 6px; }
+  .tk-language { padding: 5px 7px; }
+  .tk-login, .tk-register { padding: 9px 11px; font-size: 10px; }
+  .tk-nav { overflow-x: auto; justify-content: flex-start; gap: 18px; }
+  .tk-nav a { font-size: 11px; }
+  .tk-hero { grid-template-columns: 1fr; padding: 42px 6%; }
+  .tk-hero-visual { min-height: 190px; }
+  .tk-globe { width: 175px; }
+  .tk-hero-visual-text strong { font-size: 20px; }
+  .tk-advantages { grid-template-columns: repeat(2, 1fr); width: 92%; }
+  .tk-advantage { justify-content: flex-start; border-bottom: 1px solid #e4e7ee; font-size: 11px; }
+  .tk-advantage:last-child { grid-column: 1 / -1; }
+  .tk-section { padding: 42px 5%; }
+  .tk-section-heading { gap: 9px; }
+  .tk-section-heading > span { width: 30px; }
+  .tk-course-grid { grid-template-columns: repeat(2, 1fr); }
+  .tk-course-card { min-height: 165px; padding: 13px; }
+  .tk-course-card strong { font-size: 13px; }
+  .tk-pedagogy { grid-template-columns: 1fr; gap: 25px; padding: 40px 6%; }
+  .tk-pedagogy-points { grid-template-columns: repeat(2, 1fr); border-left: 0; border-top: 2px solid #e9b52e; padding: 22px 0 0; }
+  .tk-centres-grid { grid-template-columns: repeat(2, 1fr); }
+  .tk-centre-card { min-height: 185px; padding: 16px; }
+  .tk-centre-card h3 { font-size: 15px; }
+  .tk-steps { flex-direction: column; align-items: stretch; max-width: 380px; }
+  .tk-steps > b { display: none; }
+  .tk-steps > .tk-button { margin-top: 10px; }
+  .tk-contact-banner { flex-direction: column; align-items: flex-start; }
+  .tk-footer-main { grid-template-columns: repeat(2, 1fr); }
+  .tk-footer-bottom { flex-direction: column; }
+}
+@media (max-width: 390px) {
+  .tk-brand-text strong { max-width: 145px; }
+  .tk-header-actions { width: 100%; justify-content: flex-end; }
+  .tk-centres-grid { grid-template-columns: 1fr; }
+  .tk-course-grid { grid-template-columns: 1fr 1fr; }
+  .tk-footer-main { grid-template-columns: 1fr; }
+}
+
+/* =====================================================
+   RESPONSIVE REWORK — TEMPLE OF KNOWLEDGE ACADEMY
+   ===================================================== */
+
+.tk-home {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.tk-home img {
+  max-width: 100%;
+  height: auto;
+}
+
+.tk-header,
+.tk-hero,
+.tk-section,
+.tk-pedagogy,
+.tk-registration,
+.tk-contact-banner,
+.tk-footer {
+  min-width: 0;
+}
+
+/* Large laptops and smaller desktops */
+@media (max-width: 1200px) {
+  .tk-header {
+    padding-inline: 2%;
+    gap: 12px;
+  }
+
+  .tk-brand {
+    min-width: 210px;
+  }
+
+  .tk-brand-text strong {
+    font-size: 16px;
+  }
+
+  .tk-nav {
+    gap: 12px;
+  }
+
+  .tk-nav a {
+    font-size: 11px;
+  }
+
+  .tk-header-actions {
+    gap: 6px;
+  }
+
+  .tk-login,
+  .tk-register {
+    padding: 10px 12px;
+  }
+
+  .tk-course-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tk-centres-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablets and compact laptops */
+@media (max-width: 900px) {
+  .tk-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .tk-brand {
+    min-width: 0;
+  }
+
+  .tk-header-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .tk-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    padding: 12px 0 5px;
+  }
+
+  .tk-nav a {
+    font-size: 12px;
+  }
+
+  .tk-hero {
+    grid-template-columns: 1fr 0.8fr;
+    padding: 42px 5%;
+  }
+
+  .tk-hero h1 {
+    font-size: clamp(34px, 5vw, 48px);
+  }
+
+  .tk-hero-content > p {
+    font-size: 14px;
+  }
+
+  .tk-advantages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tk-advantage:nth-child(3) {
+    border-right: 0;
+  }
+
+  .tk-advantage:nth-child(4),
+  .tk-advantage:nth-child(5) {
+    border-top: 1px solid #e4e7ee;
+  }
+
+  .tk-pedagogy {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .tk-pedagogy-points {
+    border-left: 0;
+    border-top: 2px solid #e9b52e;
+    padding: 22px 0 0;
+  }
+
+  .tk-steps {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tk-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile landscape and large phones */
+@media (max-width: 600px) {
+  .tk-topbar {
+    padding: 8px 12px;
+    font-size: 10px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .tk-header {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 12px 4%;
+    gap: 12px;
+  }
+
+  .tk-brand {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .tk-brand img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .tk-brand-text strong {
+    font-size: 16px;
+  }
+
+  .tk-header-actions {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .tk-language {
+    padding: 7px 10px;
+  }
+
+  .tk-login,
+  .tk-register {
+    padding: 10px 18px;
+    font-size: 11px;
+  }
+
+  .tk-nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 10px 2px 8px;
+    gap: 20px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tk-nav a {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+
+  .tk-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 38px 6% 32px;
+    text-align: center;
+  }
+
+  .tk-eyebrow {
+    font-size: 10px;
+    padding: 8px 13px;
+  }
+
+  .tk-hero h1 {
+    font-size: clamp(32px, 9vw, 43px);
+    line-height: 1.12;
+  }
+
+  .tk-hero-content > p {
+    margin-inline: auto;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .tk-hero-actions {
+    justify-content: center;
+  }
+
+  .tk-button {
+    font-size: 11px;
+    padding: 12px 16px;
+  }
+
+  .tk-hero-visual {
+    min-height: 190px;
+    margin-top: 15px;
+  }
+
+  .tk-globe {
+    width: 165px;
+    font-size: 100px;
+  }
+
+  .tk-orbit {
+    width: 90%;
+  }
+
+  .tk-advantages {
+    width: 92%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 12px;
+  }
+
+  .tk-advantage {
+    min-width: 0;
+    padding: 12px 8px;
+    justify-content: flex-start;
+    font-size: 10px;
+    gap: 7px;
+    border-right: 1px solid #e4e7ee;
+    border-bottom: 1px solid #e4e7ee;
+  }
+
+  .tk-advantage > span {
+    font-size: 21px;
+  }
+
+  .tk-advantage:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .tk-advantage:nth-child(3) {
+    border-right: 1px solid #e4e7ee;
+  }
+
+  .tk-advantage:last-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+    border-right: 0;
+  }
+
+  .tk-section {
+    padding: 38px 5%;
+  }
+
+  .tk-section-heading {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .tk-section-heading > span {
+    width: 22px;
+    flex: 0 0 22px;
+  }
+
+  .tk-section-heading h2 {
+    font-size: 24px;
+  }
+
+  .tk-section-heading p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .tk-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .tk-course-card {
+    min-width: 0;
+    min-height: 155px;
+    padding: 13px;
+  }
+
+  .tk-course-symbol {
+    font-size: 32px;
+  }
+
+  .tk-course-card strong {
+    font-size: 12px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .tk-course-card small {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .tk-pedagogy {
+    padding: 36px 6%;
+  }
+
+  .tk-pedagogy h2 {
+    font-size: 28px;
+  }
+
+  .tk-pedagogy-intro p {
+    font-size: 13px;
+  }
+
+  .tk-pedagogy-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+
+  .tk-pedagogy-points div {
+    font-size: 11px;
+  }
+
+  .tk-pedagogy-points span {
+    width: 52px;
+    height: 52px;
+    font-size: 23px;
+  }
+
+  .tk-centres-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .tk-centre-card {
+    min-width: 0;
+    min-height: 180px;
+    padding: 14px;
+  }
+
+  .tk-centre-number {
+    font-size: 22px;
+  }
+
+  .tk-centre-card h3 {
+    font-size: 14px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .tk-centre-card p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .tk-registration {
+    padding: 35px 6%;
+  }
+
+  .tk-registration h2 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .tk-steps {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .tk-steps > div {
+    align-items: center;
+  }
+
+  .tk-steps > div > span {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .tk-steps > b {
+    display: none;
+  }
+
+  .tk-steps p {
+    font-size: 12px;
+  }
+
+  .tk-contact-banner {
+    padding: 28px 6%;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .tk-contact-banner h2 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  .tk-contact-banner p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .tk-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 15px;
+    padding: 30px 5%;
+  }
+
+  .tk-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .tk-footer-brand img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .tk-footer-brand strong {
+    font-size: 15px;
+  }
+
+  .tk-footer-main > div > strong {
+    font-size: 14px;
+  }
+
+  .tk-footer-main a,
+  .tk-footer-main span {
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  .tk-footer-bottom {
+    padding: 15px 5%;
+    flex-direction: column;
+    text-align: center;
+    line-height: 1.5;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .tk-brand-text strong {
+    font-size: 14px;
+  }
+
+  .tk-brand-text small {
+    font-size: 9px;
+  }
+
+  .tk-hero h1 {
+    font-size: 30px;
+  }
+
+  .tk-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tk-hero-actions .tk-button {
+    width: 100%;
+  }
+
+  .tk-course-grid,
+  .tk-centres-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tk-course-card {
+    min-height: 140px;
+  }
+
+  .tk-centre-card {
+    min-height: 150px;
+  }
+
+  .tk-footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .tk-footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tk-home *,
+  .tk-home *::before,
+  .tk-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================
+   MOBILE HAMBURGER NAVIGATION
+   ===================================================== */
+
+.tk-menu-toggle {
+  display: none;
+  border: 0;
+  background: var(--tk-navy);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.tk-menu-toggle:focus-visible {
+  outline: 3px solid var(--tk-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .tk-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tk-brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
+  .tk-header-actions {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .tk-menu-toggle {
+    display: inline-flex;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .tk-nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    padding: 8px 0;
+    margin-top: 5px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    overflow: visible;
+    white-space: normal;
+    background: #f5f8fd;
+    border: 1px solid #e2e9f4;
+    border-radius: 10px;
+  }
+
+  .tk-nav.tk-nav-open {
+    display: flex;
+  }
+
+  .tk-nav a {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    border-bottom: 1px solid #e2e9f4;
+    font-size: 13px;
+  }
+
+  .tk-nav a:last-child {
+    border-bottom: 0;
+  }
+
+  .tk-nav a:hover {
+    background: #e9f0fa;
+  }
+}
+
+@media (max-width: 380px) {
+  .tk-header {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+
+  .tk-menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Menus déroulants des langues et du compte */
+.tk-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tk-action-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tk-icon-button {
+  width: 43px;
+  height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(8, 38, 95, 0.18);
+  border-radius: 50%;
+  background: #fff;
+  color: #08265f;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tk-icon-button:hover,
+.tk-icon-button[aria-expanded="true"] {
+  background: #08265f;
+  color: #fff;
+  border-color: #08265f;
+}
+
+.tk-icon-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tk-dropdown-menu {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 175px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid rgba(8, 38, 95, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(6, 29, 76, 0.16);
+}
+
+.tk-dropdown-menu button,
+.tk-dropdown-menu a {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #08265f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tk-dropdown-menu button:hover,
+.tk-dropdown-menu a:hover,
+.tk-dropdown-menu button.selected {
+  background: #f0f4fa;
+}
+
+.tk-flag {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tk-check {
+  margin-left: auto;
+  color: #278b0b;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .tk-header-actions {
+    gap: 8px;
+  }
+
+  .tk-icon-button {
+    width: 39px;
+    height: 39px;
+  }
+
+  .tk-dropdown-menu {
+    top: calc(100% + 9px);
+  }
+}
+
+
+.tk-language-toggle {
+  position: relative;
+}
+
+.tk-current-flag {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1;
+}
+
+
+/* IMAGES ILLUSTRATIVES — OFFRES DE FORMATION */
+.tk-course-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tk-course-card {
+  min-height: 245px;
+  isolation: isolate;
+}
+
+.tk-course-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .45s ease;
+}
+
+.tk-course-card::before {
+  z-index: -1;
+  opacity: .72;
+}
+
+.tk-course-card:hover .tk-course-image {
+  transform: scale(1.06);
+}
+
+.tk-course-card strong {
+  font-size: 16px;
+  line-height: 1.35;
+  text-shadow: 0 2px 5px #00132e;
+}
+
+.tk-course-card small {
+  font-size: 12px;
+  line-height: 1.5;
+  text-shadow: 0 1px 4px #00132e;
+}
+
+.course-theology::before {
+  background: linear-gradient(150deg, #8d7046, #30200d);
+}
+
+@media (max-width: 900px) {
+  .tk-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 390px) {
+  .tk-course-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ALIGNEMENT HORIZONTAL DE LA BARRE DE NAVIGATION */
+.tk-header {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px;
+}
+
+.tk-brand {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+}
+
+.tk-nav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 18px;
+}
+
+.tk-header-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 12px;
+}
+
+@media (min-width: 901px) {
+  .tk-menu-toggle {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .tk-header {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* ACTIONS DU COMPTE ET DE LA LANGUE DANS LA NAVIGATION */
+.tk-nav .tk-header-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+  .tk-nav.tk-nav-open .tk-header-actions {
+    width: 100%;
+    padding: 16px 0;
+    margin-top: 8px;
+    border-top: 1px solid #dce3ee;
+    justify-content: center;
+  }
+}
+
+/* =====================================================
+   CORRECTION RESPONSIVE FINALE — NAVIGATION
+   ===================================================== */
+
+/* GRAND ÉCRAN */
+@media (min-width: 1051px) {
+  .tk-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 10px 2.5% !important;
+  }
+
+  .tk-brand {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+
+  .tk-menu-toggle {
+    display: none !important;
+  }
+
+  .tk-nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: clamp(10px, 1.2vw, 20px) !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  .tk-nav > a {
+    white-space: nowrap !important;
+    font-size: 12px !important;
+  }
+
+  .tk-nav .tk-header-actions {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    flex: 0 0 auto !important;
+    justify-content: center !important;
+  }
+}
+
+/* TABLETTES ET TÉLÉPHONES */
+@media (max-width: 1050px) {
+  .tk-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 48px !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    gap: 0 12px !important;
+    padding: 9px 4% !important;
+    flex-wrap: initial !important;
+  }
+
+  .tk-brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    justify-content: flex-start !important;
+  }
+
+  .tk-brand img {
+    width: 55px !important;
+    height: 55px !important;
+  }
+
+  .tk-menu-toggle {
+    display: inline-flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: center !important;
+  }
+
+  .tk-nav {
+    display: none !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 0 !important;
+    margin-top: 10px !important;
+    padding: 8px 12px !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    background: #f5f8fd !important;
+    border: 1px solid #dce5f2 !important;
+    border-radius: 12px !important;
+  }
+
+  .tk-nav.tk-nav-open {
+    display: flex !important;
+  }
+
+  .tk-nav > a {
+    display: block !important;
+    width: 100% !important;
+    padding: 13px 8px !important;
+    font-size: 14px !important;
+    white-space: normal !important;
+    border-bottom: 1px solid #e1e8f2;
+  }
+
+  .tk-nav .tk-header-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    gap: 12px !important;
+    margin: 8px 0 0 !important;
+    padding: 14px 8px 8px !important;
+    border-top: 1px solid #dce5f2 !important;
+  }
+
+  .tk-action-dropdown {
+    position: relative !important;
+  }
+
+  .tk-dropdown-menu {
+    z-index: 1100 !important;
+  }
+}
+
+/* PETITS TÉLÉPHONES */
+@media (max-width: 380px) {
+  .tk-header {
+    padding-inline: 12px !important;
+    grid-template-columns: minmax(0, 1fr) 44px !important;
+  }
+
+  .tk-brand img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .tk-menu-toggle {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  .tk-nav > a {
+    font-size: 13px !important;
+  }
+}
+
+/* =========================================
+   HEADER DESKTOP — ALIGNEMENT DE DROITE À GAUCHE
+========================================= */
+@media (min-width: 1051px) {
+  .tk-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+  }
+
+  .tk-brand {
+    flex: 0 0 auto !important;
+    margin-right: auto !important;
+  }
+
+  .tk-nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row-reverse !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: clamp(10px, 1.2vw, 20px) !important;
+    width: auto !important;
+    margin-left: 20px !important;
+  }
+
+  .tk-nav > a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+  }
+
+  .tk-nav .tk-header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .tk-menu-toggle {
+    display: none !important;
+  }
+}
+
+
+/* CORRECTION DEFINITIVE : HEADER ORDINATEUR */
+@media screen and (min-width: 1051px) {
+  main.tk-home > header.tk-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 20px !important;
+  }
+
+  main.tk-home > header.tk-header > .tk-brand {
+    order: 1 !important;
+    flex: 0 0 76px !important;
+    min-width: 76px !important;
+    margin: 0 auto 0 0 !important;
+  }
+
+  main.tk-home > header.tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+
+  main.tk-home > header.tk-header > nav.tk-nav {
+    order: 2 !important;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: clamp(9px, 1.1vw, 18px) !important;
+    overflow: visible !important;
+  }
+
+  main.tk-home > header.tk-header > nav.tk-nav > a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: clamp(11px, 0.85vw, 13px) !important;
+  }
+
+  main.tk-home .tk-header-actions {
+    order: 99 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  main.tk-home .tk-icon-button {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+
+/* HEADER : NAVIGATION ET ACTIONS SEPAREES */
+
+/* ORDINATEUR */
+@media (min-width: 1051px) {
+  .tk-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    padding: 10px 2.5% !important;
+  }
+
+  .tk-header > .tk-brand {
+    order: 1 !important;
+    flex: 0 0 76px !important;
+    min-width: 76px !important;
+    margin: 0 auto 0 0 !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+
+  .tk-header > .tk-nav {
+    order: 2 !important;
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: clamp(8px, 1vw, 17px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .tk-header > .tk-nav > a {
+    white-space: nowrap !important;
+    font-size: clamp(10px, 0.85vw, 13px) !important;
+  }
+
+  .tk-header > .tk-header-actions {
+    order: 3 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+}
+
+/* TABLET ET TELEPHONE */
+@media (max-width: 1050px) {
+  .tk-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 48px !important;
+    grid-template-rows: auto auto auto !important;
+    align-items: center !important;
+    gap: 0 12px !important;
+  }
+
+  .tk-header > .tk-brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: inline-flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+  }
+
+  .tk-header > .tk-nav {
+    display: none !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    margin: 10px 0 0 !important;
+    padding: 8px 12px !important;
+    gap: 0 !important;
+    background: #f5f8fd !important;
+    border: 1px solid #dce5f2 !important;
+    border-radius: 12px !important;
+  }
+
+  .tk-header > .tk-nav.tk-nav-open {
+    display: flex !important;
+  }
+
+  .tk-header > .tk-nav > a {
+    display: block !important;
+    padding: 13px 8px !important;
+    border-bottom: 1px solid #e1e8f2 !important;
+  }
+
+  .tk-header > .tk-header-actions {
+    display: none !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 14px 20px !important;
+    border-top: 1px solid #dce5f2 !important;
+  }
+
+  .tk-header:has(> .tk-nav.tk-nav-open) > .tk-header-actions {
+    display: flex !important;
+  }
+
+  .tk-action-dropdown {
+    position: relative !important;
+  }
+}
+
+
+/* TABLETTE : NAVIGATION HORIZONTALE */
+@media screen and (min-width: 601px) and (max-width: 1050px) {
+  .tk-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 9px 1.5% !important;
+    min-height: 76px !important;
+  }
+
+  .tk-header > .tk-brand {
+    flex: 0 0 52px !important;
+    min-width: 52px !important;
+    margin: 0 !important;
+  }
+
+  .tk-header > .tk-brand img {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+
+  .tk-header > .tk-nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: clamp(5px, 0.8vw, 10px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  .tk-header > .tk-nav > a {
+    display: inline-block !important;
+    flex: 0 1 auto !important;
+    padding: 8px 0 !important;
+    font-size: clamp(9px, 1.05vw, 11px) !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-header > .tk-header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .tk-header .tk-icon-button {
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+  }
+}
+
+/* TELEPHONES : CONSERVER LE MENU HAMBURGER */
+@media screen and (max-width: 600px) {
+  .tk-header > .tk-menu-toggle {
+    display: inline-flex !important;
+  }
+
+  .tk-header > .tk-nav {
+    display: none !important;
+  }
+
+  .tk-header > .tk-nav.tk-nav-open {
+    display: flex !important;
+  }
+}
+
+
+
+/* =================================================
+   HEADER UNIFIE : ORDINATEUR ET TABLETTE
+   MEME DISPOSITION SUR LES DEUX FORMATS
+================================================= */
+@media screen and (min-width: 601px) {
+  .tk-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: clamp(8px, 1.2vw, 20px) !important;
+    padding: 10px clamp(12px, 2.5vw, 36px) !important;
+    min-height: 76px !important;
+    width: 100% !important;
+  }
+
+  .tk-header > .tk-brand {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    margin: 0 auto 0 0 !important;
+  }
+
+  .tk-header > .tk-brand img {
+    width: clamp(48px, 5vw, 76px) !important;
+    height: clamp(48px, 5vw, 76px) !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+
+  .tk-header > .tk-nav {
+    order: 2 !important;
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: clamp(7px, 1.1vw, 18px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    overflow: visible !important;
+  }
+
+  .tk-header > .tk-nav > a {
+    display: inline-block !important;
+    flex: 0 1 auto !important;
+    padding: 8px 0 !important;
+    font-size: clamp(10px, 0.9vw, 13px) !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-header > .tk-header-actions {
+    order: 3 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(5px, 0.7vw, 12px) !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .tk-header .tk-icon-button {
+    width: clamp(34px, 3vw, 40px) !important;
+    height: clamp(34px, 3vw, 40px) !important;
+    flex: 0 0 auto !important;
+  }
+}
+
+/* TELEPHONE UNIQUEMENT : MENU HAMBURGER */
+@media screen and (max-width: 600px) {
+  .tk-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 48px !important;
+    grid-template-rows: auto auto auto !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: inline-flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  .tk-header > .tk-nav {
+    display: none !important;
+  }
+
+  .tk-header > .tk-nav.tk-nav-open {
+    display: flex !important;
+  }
+
+  .tk-header > .tk-header-actions {
+    display: none !important;
+  }
+
+  .tk-header:has(> .tk-nav.tk-nav-open) > .tk-header-actions {
+    display: flex !important;
+  }
+}
+
+/* =====================================================
+   STYLE UNIFORME ORDINATEUR ET TABLETTE
+   NAVIGATION - HOVER - ANIMATIONS
+===================================================== */
+@media screen and (min-width: 601px) {
+
+  /* HEADER */
+  .tk-header {
+    min-height: 88px !important;
+    padding: 10px 2.5% !important;
+    gap: 20px !important;
+    background: #ffffff !important;
+  }
+
+  .tk-header > .tk-brand img {
+    width: 76px !important;
+    height: 76px !important;
+    transition: transform .3s ease !important;
+  }
+
+  .tk-header > .tk-brand:hover img {
+    transform: scale(1.05) !important;
+  }
+
+  /* LIENS DE NAVIGATION */
+  .tk-header > .tk-nav {
+    gap: clamp(10px, 1.2vw, 20px) !important;
+  }
+
+  .tk-header > .tk-nav > a {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 10px 0 !important;
+    color: #06265f !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    border: 0 !important;
+    transition: color .25s ease, transform .25s ease !important;
+  }
+
+  .tk-header > .tk-nav > a:hover,
+  .tk-header > .tk-nav > a:focus-visible {
+    color: #d99a12 !important;
+    text-decoration: none !important;
+    transform: translateY(-3px) !important;
+  }
+
+  .tk-header > .tk-nav > a::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 3px !important;
+    width: 0 !important;
+    height: 2px !important;
+    background: #f4b323 !important;
+    transition: width .25s ease !important;
+  }
+
+  .tk-header > .tk-nav > a:hover::after {
+    width: 100% !important;
+  }
+
+  /* ICÔNES GLOBE ET UTILISATEUR */
+  .tk-header > .tk-header-actions {
+    gap: 12px !important;
+  }
+
+  .tk-header .tk-icon-button {
+    width: 42px !important;
+    height: 42px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    border: 1px solid #dce4f0 !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    color: #06265f !important;
+    cursor: pointer !important;
+    transition:
+      color .25s ease,
+      background .25s ease,
+      border-color .25s ease,
+      transform .25s ease,
+      box-shadow .25s ease !important;
+  }
+
+  .tk-header .tk-icon-button:hover,
+  .tk-header .tk-icon-button[aria-expanded="true"] {
+    color: #ffffff !important;
+    background: #06265f !important;
+    border-color: #06265f !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 5px 14px rgba(6, 38, 95, .20) !important;
+  }
+
+  .tk-header .tk-icon-button svg {
+    transition: transform .3s ease !important;
+  }
+
+  .tk-header .tk-language-toggle:hover svg {
+    transform: rotate(25deg) !important;
+  }
+
+  .tk-header .tk-current-flag {
+    transition: transform .25s ease !important;
+  }
+
+  .tk-header .tk-language-toggle:hover .tk-current-flag {
+    transform: scale(1.15) !important;
+  }
+
+  /* MENU CONNEXION / INSCRIPTION */
+  .tk-header .tk-dropdown-menu {
+    animation: tk-dropdown-appear .2s ease both !important;
+    border: 1px solid #e0e7f1 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 28px rgba(6, 38, 95, .14) !important;
+  }
+
+  .tk-header .tk-dropdown-menu a {
+    display: block !important;
+    padding: 11px 15px !important;
+    color: #06265f !important;
+    text-decoration: none !important;
+    transition: color .2s ease, background .2s ease, padding-left .2s ease !important;
+  }
+
+  .tk-header .tk-dropdown-menu a:hover {
+    color: #b9820d !important;
+    background: #f5f8fd !important;
+    padding-left: 20px !important;
+    text-decoration: none !important;
+  }
+}
+
+
+
+/* MENU MOBILE : VERITABLE DEROULEMENT PROGRESSIF */
+@media screen and (max-width: 600px) {
+
+  .tk-header > .tk-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    overflow: hidden !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    border-color: transparent !important;
+    transform: translateY(-8px) !important;
+    transform-origin: top center !important;
+
+    transition:
+      max-height .65s cubic-bezier(.22, 1, .36, 1),
+      opacity .35s ease,
+      transform .45s cubic-bezier(.22, 1, .36, 1),
+      padding .45s ease,
+      margin .45s ease,
+      border-color .35s ease,
+      visibility 0s linear .65s !important;
+  }
+
+  .tk-header > .tk-nav.tk-nav-open {
+    display: flex !important;
+    max-height: 600px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    overflow: hidden !important;
+    padding: 8px 12px !important;
+    margin-top: 10px !important;
+    border-color: #dce5f2 !important;
+    transform: translateY(0) !important;
+    transition:
+      max-height .65s cubic-bezier(.22, 1, .36, 1),
+      opacity .4s ease,
+      transform .45s cubic-bezier(.22, 1, .36, 1),
+      padding .45s ease,
+      margin .45s ease,
+      border-color .35s ease,
+      visibility 0s !important;
+  }
+
+  .tk-header > .tk-nav > a {
+    opacity: 0 !important;
+    transform: translateY(-10px) !important;
+    transition:
+      opacity .3s ease,
+      transform .4s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+
+  .tk-header > .tk-nav.tk-nav-open > a {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  .tk-header > .tk-nav.tk-nav-open > a:nth-child(1) { transition-delay: .08s !important; }
+  .tk-header > .tk-nav.tk-nav-open > a:nth-child(2) { transition-delay: .14s !important; }
+  .tk-header > .tk-nav.tk-nav-open > a:nth-child(3) { transition-delay: .20s !important; }
+  .tk-header > .tk-nav.tk-nav-open > a:nth-child(4) { transition-delay: .26s !important; }
+  .tk-header > .tk-nav.tk-nav-open > a:nth-child(5) { transition-delay: .32s !important; }
+  .tk-header > .tk-nav.tk-nav-open > a:nth-child(6) { transition-delay: .38s !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tk-header > .tk-nav,
+    .tk-header > .tk-nav > a {
+      transition: none !important;
+      transition-delay: 0s !important;
+    }
+  }
+}
+
+
+
+
+/* =====================================================
+   HEADER UNIQUE : ORDINATEUR ET TABLETTE
+   DISPOSITION FLEXBOX ORIGINALE
+===================================================== */
+
+@media screen and (min-width: 601px) {
+
+  .tk-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(6px, 1.2vw, 20px) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 10px clamp(10px, 2.5vw, 36px) !important;
+  }
+
+  /* IDENTITE : LOGO + NOM + DEVISE */
+  .tk-header > .tk-brand {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-header > .tk-brand img {
+    display: block !important;
+    flex: 0 0 76px !important;
+    width: 76px !important;
+    height: 76px !important;
+    object-fit: contain !important;
+  }
+
+  .tk-header .tk-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-width: max-content !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-header .tk-brand-text strong {
+    font-family: Georgia, serif !important;
+    font-size: 19px !important;
+    line-height: 1.1 !important;
+    color: var(--tk-navy) !important;
+  }
+
+  .tk-header .tk-brand-text small {
+    margin-top: 5px !important;
+    font-family: Georgia, serif !important;
+    font-size: 11px !important;
+    font-style: italic !important;
+    color: #9b7419 !important;
+  }
+
+  /* NAVIGATION CENTRALE */
+  .tk-header > .tk-nav {
+    display: flex !important;
+    position: static !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .tk-header > .tk-nav > a {
+    display: inline-flex !important;
+    flex: 0 1 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+  }
+
+  /* LANGUE ET COMPTE A DROITE */
+  .tk-header > .tk-header-actions {
+    display: flex !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+    min-width: max-content !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: clamp(6px, .8vw, 12px) !important;
+  }
+
+  .tk-header .tk-icon-button {
+    flex: 0 0 auto !important;
+  }
+
+  /* HAMBURGER RESERVE AU TELEPHONE */
+  .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+}
+
+
+/* TYPOGRAPHIE FINALE — ORDINATEUR ET TABLETTE */
+@media screen and (min-width: 601px) {
+  .tk-header .tk-brand-text strong,
+  .tk-header #tk-mobile-navigation > a {
+    font-family: Georgia, serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0 !important;
+    font-stretch: normal !important;
+    text-transform: none !important;
+  }
+}
+
+/* =====================================================
+   ANIMATION DU GLOBE ET DES DEUX ORBITES
+===================================================== */
+
+.tk-hero-visual {
+  perspective: 1000px;
+}
+
+.tk-globe {
+  transform-style: preserve-3d;
+  animation: tk-earth-rotation 14s linear infinite;
+  will-change: transform;
+}
+
+.tk-orbit-one {
+  animation: tk-orbit-clockwise 12s linear infinite;
+  will-change: transform;
+}
+
+.tk-orbit-two {
+  animation: tk-orbit-counterclockwise 12s linear infinite;
+  will-change: transform;
+}
+
+@keyframes tk-earth-rotation {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(-360deg); }
+}
+
+@keyframes tk-orbit-clockwise {
+  from { transform: rotate(-22deg); }
+  to   { transform: rotate(338deg); }
+}
+
+@keyframes tk-orbit-counterclockwise {
+  from { transform: rotate(55deg); }
+  to   { transform: rotate(-305deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-globe,
+  .tk-orbit-one,
+  .tk-orbit-two {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   TERRE 3D — THREE.JS
+===================================================== */
+
+.tk-hero-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  min-height: 360px;
+}
+
+.tk-earth-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tk-hero-visual-text {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 90%;
+  pointer-events: none;
+}
+
+.tk-hero-visual-text strong {
+  text-shadow: 0 2px 12px #001b49;
+}
+
+@media (max-width: 768px) {
+  .tk-hero-visual {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tk-hero-visual {
+    min-height: 270px;
+  }
+
+  .tk-hero-visual-text {
+    letter-spacing: 1px;
+  }
+
+  .tk-hero-visual-text strong {
+    font-size: 20px;
+  }
+}
+
+/* Anciennes animations CSS désactivées : animation désormais en 3D */
+.tk-globe,
+.tk-orbit,
+.tk-orbit-one,
+.tk-orbit-two {
+  display: none !important;
+  animation: none !important;
+}
+
+
+
+
+
+/* =========================================================
+   HEADER RESPONSIVE — TEMPLE OF KNOWLEDGE ACADEMY
+   DESKTOP : 1026 PX ET PLUS
+   TABLETTE : 650 PX A 1025 PX
+   MOBILE : MOINS DE 650 PX
+========================================================= */
+
+/* ORDINATEUR */
+.tk-header {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  min-height: 88px;
+  padding: 10px 3%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+}
+
+.tk-brand {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center;
+  min-width: 0 !important;
+  gap: 0 !important;
+}
+
+.tk-brand img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.tk-menu-toggle {
+  display: none !important;
+}
+
+.tk-nav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(8px, 1.4vw, 20px) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: static !important;
+}
+
+.tk-nav a {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tk-navy);
+}
+
+.tk-header-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 9px !important;
+  width: auto !important;
+}
+
+/* TABLETTE : UNE SEULE LIGNE */
+@media screen and (min-width: 650px) and (max-width: 1025px) {
+  .tk-header {
+    flex-wrap: nowrap !important;
+    gap: clamp(4px, 0.8vw, 10px) !important;
+    min-height: 62px !important;
+    padding: 6px clamp(7px, 1.4vw, 16px) !important;
+  }
+
+  .tk-brand {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+
+  .tk-brand img {
+    width: clamp(38px, 5.2vw, 54px) !important;
+    height: clamp(38px, 5.2vw, 54px) !important;
+  }
+
+  .tk-menu-toggle {
+    display: none !important;
+  }
+
+  .tk-nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: clamp(4px, 0.85vw, 9px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: static !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .tk-nav a {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    font-size: clamp(8px, 1.05vw, 10.5px) !important;
+    line-height: 1.1 !important;
+    padding: 3px 0 !important;
+  }
+
+  .tk-header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(3px, 0.6vw, 7px) !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  .tk-header-actions .tk-icon-button {
+    width: clamp(25px, 3.2vw, 32px) !important;
+    height: clamp(25px, 3.2vw, 32px) !important;
+    padding: 3px !important;
+  }
+}
+
+/* TELEPHONE : MENU HAMBURGER */
+@media screen and (max-width: 649px) {
+  .tk-header {
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    grid-template-rows: auto auto auto !important;
+    align-items: center !important;
+    gap: 0 10px !important;
+    min-height: 62px !important;
+    padding: 6px 4% !important;
+  }
+
+  .tk-brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .tk-brand img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .tk-menu-toggle {
+    display: flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    border: 1px solid #d8deea !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: var(--tk-navy) !important;
+    font-size: 27px !important;
+    cursor: pointer !important;
+  }
+
+  .tk-nav {
+    display: none !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+    border-top: 1px solid #e8edf5 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: static !important;
+    box-shadow: none !important;
+  }
+
+  .tk-nav.tk-nav-open {
+    display: flex !important;
+    padding: 8px 0 !important;
+  }
+
+  .tk-nav a {
+    display: block !important;
+    width: 100% !important;
+    padding: 11px 8px !important;
+    font-size: 13px !important;
+    white-space: normal !important;
+    border-bottom: 1px solid #edf0f5 !important;
+  }
+
+  .tk-header-actions {
+    display: none !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    padding: 8px 0 !important;
+  }
+
+  .tk-header:has(.tk-nav.tk-nav-open) .tk-header-actions {
+    display: flex !important;
+  }
+}
+
+
+
+/* ==========================================================================
+   HEADER RESPONSIVE — CONFIGURATION DE RÉFÉRENCE
+   Ordinateur : >= 1026px | Tablette : 650px à 1025px | Mobile : < 650px
+   Cette section, placée en fin de fichier, est prioritaire sur les anciennes
+   règles d'en-tête présentes plus haut dans la feuille.
+   ========================================================================== */
+
+.tk-home {
+  .tk-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 86px !important;
+    padding: 8px clamp(14px, 2.2vw, 34px) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(10px, 1.5vw, 24px) !important;
+    background: #fff !important;
+    box-shadow: 0 3px 16px #001b4a20 !important;
+  }
+
+  .tk-header > .tk-brand {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .tk-header > .tk-brand img {
+    display: block !important;
+    width: 76px !important;
+    height: 76px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+
+  .tk-header > .tk-nav {
+    position: static !important;
+    inset: auto !important;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(10px, 1.35vw, 22px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .tk-header > .tk-nav > a {
+    display: inline-flex !important;
+    flex: 0 1 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    padding: 8px 0 !important;
+    font-size: clamp(10px, 0.9vw, 13px) !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+  }
+
+  .tk-header > .tk-header-actions {
+    display: flex !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  .tk-header .tk-icon-button {
+    position: relative !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    padding: 7px !important;
+    border-radius: 50% !important;
+  }
+
+  .tk-header .tk-icon-button svg {
+    display: block !important;
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  .tk-header .tk-action-dropdown {
+    position: relative !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+  }
+
+  .tk-header .tk-dropdown-menu {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    right: 0 !important;
+    left: auto !important;
+    z-index: 1100 !important;
+    min-width: 160px !important;
+    max-width: min(240px, calc(100vw - 24px)) !important;
+  }
+}
+
+/* ORDINATEUR */
+@media screen and (min-width: 1026px) {
+  .tk-home .tk-header {
+    min-height: 86px !important;
+  }
+
+  .tk-home .tk-header > .tk-brand img {
+    width: 76px !important;
+    height: 76px !important;
+  }
+
+  .tk-home .tk-header > .tk-nav {
+    gap: clamp(12px, 1.4vw, 22px) !important;
+  }
+
+  .tk-home .tk-header > .tk-nav > a {
+    font-size: clamp(11px, 0.9vw, 13px) !important;
+  }
+}
+
+/* TABLETTE ET APERÇU ORDINATEUR SUR ÉCRAN DE 650 À 1025 PX */
+@media screen and (min-width: 650px) and (max-width: 1025px) {
+  .tk-home .tk-header {
+    min-height: 62px !important;
+    height: auto !important;
+    padding: 5px clamp(7px, 1.5vw, 16px) !important;
+    gap: clamp(5px, 0.9vw, 10px) !important;
+  }
+
+  .tk-home .tk-header > .tk-brand img {
+    width: clamp(38px, 5.2vw, 54px) !important;
+    height: clamp(38px, 5.2vw, 54px) !important;
+  }
+
+  .tk-home .tk-header > .tk-nav {
+    flex: 1 1 auto !important;
+    gap: clamp(5px, 0.8vw, 9px) !important;
+  }
+
+  .tk-home .tk-header > .tk-nav > a {
+    font-size: clamp(8px, 1.05vw, 10.5px) !important;
+    letter-spacing: -0.025em !important;
+    padding: 6px 0 !important;
+  }
+
+  .tk-home .tk-header > .tk-header-actions {
+    gap: clamp(3px, 0.5vw, 6px) !important;
+  }
+
+  .tk-home .tk-header .tk-icon-button {
+    width: clamp(25px, 3.2vw, 33px) !important;
+    height: clamp(25px, 3.2vw, 33px) !important;
+    min-width: clamp(25px, 3.2vw, 33px) !important;
+    padding: 4px !important;
+  }
+
+  .tk-home .tk-header .tk-icon-button svg {
+    width: clamp(14px, 1.8vw, 18px) !important;
+    height: clamp(14px, 1.8vw, 18px) !important;
+  }
+
+  .tk-home .tk-header .tk-current-flag {
+    font-size: clamp(8px, 1vw, 10px) !important;
+  }
+}
+
+/* MOBILE : MENU HAMBURGER EN DESSOUS DE 650 PX */
+@media screen and (max-width: 649px) {
+  .tk-home .tk-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: 58px auto auto !important;
+    align-items: center !important;
+    justify-content: initial !important;
+    gap: 0 10px !important;
+    min-height: 58px !important;
+    height: auto !important;
+    padding: 5px 14px !important;
+  }
+
+  .tk-home .tk-header > .tk-brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+  }
+
+  .tk-home .tk-header > .tk-brand img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .tk-home .tk-header > .tk-menu-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    justify-self: end !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: #08265f !important;
+    font-size: 30px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+  }
+
+  .tk-home .tk-header > .tk-nav {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: none !important;
+    position: static !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 5px 0 8px !important;
+    overflow: visible !important;
+    background: #fff !important;
+    border-top: 1px solid #e7edf5 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .tk-home .tk-header > .tk-nav.tk-nav-open {
+    display: flex !important;
+  }
+
+  .tk-home .tk-header > .tk-nav > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    padding: 10px 5px !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+    border-bottom: 1px solid #edf1f6 !important;
+  }
+
+  .tk-home .tk-header > .tk-header-actions {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    display: none !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 8px 0 10px !important;
+    border-top: 1px solid #edf1f6 !important;
+  }
+
+  .tk-home .tk-header:has(> .tk-nav.tk-nav-open) > .tk-header-actions {
+    display: flex !important;
+  }
+
+  .tk-home .tk-header .tk-icon-button {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+  }
+
+  .tk-home .tk-header .tk-icon-button svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .tk-home .tk-header .tk-dropdown-menu {
+    top: calc(100% + 6px) !important;
+    right: auto !important;
+    left: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-home .tk-header *,
+  .tk-home .tk-header *::before,
+  .tk-home .tk-header *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* =====================================================
+   HEADER DESKTOP — IDENTITÉ ET MENU ÉQUILIBRÉS
+   ===================================================== */
+
+@media screen and (min-width: 1026px) {
+
+  .tk-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding-inline: 24px !important;
+  }
+
+  /* IDENTITÉ À GAUCHE */
+
+  .tk-header > .tk-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-self: start !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+  }
+
+  .tk-header > .tk-brand img {
+    display: block !important;
+    width: 60px !important;
+    height: 60px !important;
+    flex-shrink: 0 !important;
+    object-fit: contain !important;
+  }
+
+  .tk-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-brand-text strong {
+    color: #08265f !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+  }
+
+  .tk-brand-text small {
+    color: #9b7419 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+  }
+
+  /* MENU AU CENTRE */
+
+  .tk-header > .tk-nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    justify-self: center !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(10px, 1.2vw, 20px) !important;
+    width: max-content !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-header > .tk-nav a {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  /* COMMANDES À DROITE */
+
+  .tk-header > .tk-header-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    justify-self: end !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+}
+
+
+/* =====================================================
+   TABLETTES : NAVIGATION HORIZONTALE
+   ===================================================== */
+
+@media screen and (min-width: 650px) and (max-width: 1025px) {
+
+  .tk-header {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+  }
+
+  .tk-header > .tk-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-header > .tk-brand img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .tk-brand-text strong {
+    font-size: 10px !important;
+  }
+
+  .tk-brand-text small {
+    font-size: 8px !important;
+  }
+
+  .tk-header > .tk-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+
+  .tk-header > .tk-nav a {
+    font-size: 9px !important;
+  }
+
+  .tk-header > .tk-header-actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+}
+
+
+/* =====================================================
+   HEADER — ZONE IDENTITAIRE PROTÉGÉE
+   ===================================================== */
+
+@media screen and (min-width: 650px) {
+
+  /* Grille : identité protégée | menu flexible | actions */
+  .tk-header {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr) max-content !important;
+    align-items: center !important;
+    column-gap: clamp(12px, 1.5vw, 24px) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* CANEVAS IDENTITAIRE IMPÉNÉTRABLE */
+  .tk-header > .tk-brand {
+    display: flex !important;
+    flex: none !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    align-items: center !important;
+    justify-self: start !important;
+    gap: 10px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    position: relative !important;
+    z-index: 5 !important;
+  }
+
+  .tk-header > .tk-brand img {
+    display: block !important;
+    flex: 0 0 60px !important;
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+    height: 60px !important;
+    object-fit: contain !important;
+  }
+
+  .tk-header .tk-brand-text {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+
+  .tk-header .tk-brand-text strong {
+    display: block !important;
+    width: max-content !important;
+    color: #08265f !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-header .tk-brand-text small {
+    display: block !important;
+    width: max-content !important;
+    color: #9b7419 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  /* MENU : UTILISE UNIQUEMENT L'ESPACE DISPONIBLE */
+
+  .tk-header > .tk-nav {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(7px, 1vw, 16px) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+  }
+
+  .tk-header > .tk-nav a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: clamp(9px, 0.9vw, 12px) !important;
+  }
+
+  /* COMMANDES : ZONE RÉSERVÉE À DROITE */
+
+  .tk-header > .tk-header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    justify-self: end !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+}
+
+/* =====================================================
+   FIN DE LA ZONE IDENTITAIRE PROTÉGÉE
+   ===================================================== */
+
+
+
+/* =====================================================
+   CORRECTION FINALE — ISOLATION STRICTE DES TROIS ZONES
+   ===================================================== */
+
+@media screen and (min-width: 650px) {
+
+  .tk-header {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr) max-content !important;
+    grid-template-rows: auto !important;
+    align-items: center !important;
+    column-gap: clamp(8px, 1.2vw, 18px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  /* ZONE 1 : IDENTITÉ — LARGEUR INCOMPRESSIBLE */
+
+  .tk-header > .tk-brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    display: flex !important;
+    flex: none !important;
+    flex-shrink: 0 !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 10px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    z-index: 10 !important;
+  }
+
+  .tk-header > .tk-brand img {
+    display: block !important;
+    flex: 0 0 60px !important;
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+    height: 60px !important;
+    object-fit: contain !important;
+  }
+
+  .tk-header .tk-brand-text {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+
+  .tk-header .tk-brand-text strong {
+    display: block !important;
+    width: max-content !important;
+    white-space: nowrap !important;
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+  }
+
+  .tk-header .tk-brand-text small {
+    display: block !important;
+    width: max-content !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* ZONE 2 : MENU — ENFERMÉ DANS SA COLONNE */
+
+  .tk-header > .tk-nav {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    float: none !important;
+    display: flex !important;
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(5px, 0.7vw, 11px) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain !important;
+    white-space: nowrap !important;
+    z-index: 1 !important;
+    scrollbar-width: none !important;
+  }
+
+  .tk-header > .tk-nav::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .tk-header > .tk-nav a {
+    position: static !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    font-size: clamp(8px, 0.85vw, 12px) !important;
+  }
+
+  /* ZONE 3 : ACTIONS — RÉSERVÉE À DROITE */
+
+  .tk-header > .tk-header-actions {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    display: flex !important;
+    flex: none !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-self: end !important;
+    align-items: center !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+    z-index: 2 !important;
+  }
+
+  .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+}
+
+/* FIN DE L'ISOLATION STRICTE */
+
+/* ==========================================================
+   TEMPLE — PROTECTION DEFINITIVE DE L'IDENTITE
+   Ordinateur large : menu horizontal
+   Ecran moins large : identité protégée + hamburger
+   Mobile : configuration mobile existante
+   ========================================================== */
+
+/* IDENTITE TOUJOURS INCOMPRESSIBLE */
+
+@media screen and (min-width: 650px) {
+
+  .tk-home .tk-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  .tk-home .tk-header > .tk-brand {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    position: relative !important;
+    transform: none !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    z-index: 20 !important;
+    gap: 10px !important;
+  }
+
+  .tk-home .tk-header > .tk-brand img {
+    flex: 0 0 60px !important;
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+    height: 60px !important;
+    object-fit: contain !important;
+  }
+
+  .tk-home .tk-header .tk-brand-text {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+
+  .tk-home .tk-header .tk-brand-text strong {
+    width: max-content !important;
+    white-space: nowrap !important;
+    font-size: 15px !important;
+  }
+
+  .tk-home .tk-header .tk-brand-text small {
+    width: max-content !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+  }
+
+  .tk-home .tk-header > .tk-header-actions {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    position: relative !important;
+    z-index: 20 !important;
+    gap: 8px !important;
+  }
+}
+
+/* ECRANS LARGES : MENU HORIZONTAL AU CENTRE */
+
+@media screen and (min-width: 1200px) {
+
+  .tk-home .tk-header > .tk-nav {
+    display: flex !important;
+    position: static !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: clamp(8px, 1vw, 16px) !important;
+    overflow: hidden !important;
+    transform: none !important;
+    z-index: 1 !important;
+  }
+
+  .tk-home .tk-header > .tk-nav a {
+    flex: 0 1 auto !important;
+    white-space: nowrap !important;
+    font-size: clamp(10px, 0.85vw, 12px) !important;
+  }
+
+  .tk-home .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+}
+
+/* ECRANS DE 650 A 1199 PX :
+   MENU DANS UN PANNEAU SOUS LE HEADER */
+
+@media screen and (min-width: 650px) and (max-width: 1199px) {
+
+  .tk-home .tk-header {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+  }
+
+  .tk-home .tk-header > .tk-menu-toggle {
+    display: inline-flex !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    z-index: 30 !important;
+    font-size: 25px !important;
+    cursor: pointer !important;
+  }
+
+  .tk-home .tk-header > .tk-nav {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 75vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    padding: 16px 20px !important;
+    margin: 0 !important;
+    background: #fff !important;
+    box-shadow: 0 8px 18px #001b4a25 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    transform: none !important;
+    z-index: 25 !important;
+  }
+
+  .tk-home .tk-header > .tk-nav.tk-nav-open {
+    display: flex !important;
+  }
+
+  .tk-home .tk-header > .tk-nav a {
+    display: flex !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 10px !important;
+    white-space: normal !important;
+    font-size: 13px !important;
+  }
+}
+
+/* FIN DE LA PROTECTION */
+
+/* ==========================================================
+   MENU TABLETTE — PANNEAU SOUS LE HEADER
+   ========================================================== */
+
+@media screen and (min-width: 650px) and (max-width: 1199px) {
+
+  .tk-home .tk-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    overflow: visible !important;
+  }
+
+  .tk-home .tk-header > .tk-menu-toggle {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 1003 !important;
+    cursor: pointer !important;
+  }
+
+  .tk-home .tk-header > #tk-mobile-navigation {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    inset-inline: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 75vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 14px 20px !important;
+    background: #fff !important;
+    box-shadow: 0 8px 18px #001b4a25 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    z-index: 1001 !important;
+  }
+
+  .tk-home .tk-header > #tk-mobile-navigation.tk-nav-open {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .tk-home .tk-header > #tk-mobile-navigation > a {
+    display: flex !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+    white-space: normal !important;
+    font-size: 13px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================
+   ORDINATEUR — NAVIGATION HORIZONTALE
+   ========================================================== */
+
+@media screen and (min-width: 1200px) {
+
+  .tk-home .tk-header > .tk-menu-toggle {
+    display: none !important;
+  }
+
+  .tk-home .tk-header > #tk-mobile-navigation {
+    display: flex !important;
+    position: static !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    flex: 1 1 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .tk-home .tk-header > #tk-mobile-navigation > a {
+    display: inline-flex !important;
+    width: auto !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+
+
+
+/* TABLETTE — BOUTON GAUCHE, LOGO CENTRE, ACTIONS DROITE */
+@media screen and (min-width: 650px) and (max-width: 1199px) {
+
+  .tk-home .tk-header {
+    display: flex !important;
+    position: sticky !important;
+    top: 0 !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    overflow: visible !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 66px !important;
+    z-index: 1000 !important;
+  }
+
+  /* BOUTON HAMBURGER — GAUCHE */
+  .tk-home .tk-header > .tk-menu-toggle {
+    display: inline-flex !important;
+    order: 1 !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 auto 0 0 !important;
+    position: relative !important;
+    left: auto !important;
+    z-index: 1003 !important;
+  }
+
+  /* LOGO — CENTRE EXACT DE L'EN-TETE */
+  .tk-home .tk-header > .tk-brand {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    z-index: 1001 !important;
+    white-space: nowrap !important;
+  }
+
+  /* LOGIN ET LANGUE — DROITE */
+  .tk-home .tk-header > .tk-header-actions {
+    display: flex !important;
+    order: 3 !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin: 0 0 0 auto !important;
+    position: relative !important;
+    z-index: 1003 !important;
+  }
+
+  /* MENU DEROULANT — SOUS L'EN-TETE */
+  .tk-home .tk-header > #tk-mobile-navigation {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: calc(100vh - 80px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    transform: none !important;
+    background: #fff !important;
+    box-shadow: 0 8px 18px #001b4a20 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    z-index: 1002 !important;
+  }
+
+  .tk-home .tk-header > #tk-mobile-navigation.tk-nav-open {
+    display: flex !important;
+    padding: 8px 0 !important;
+    border-top: 1px solid #e7edf5 !important;
+  }
+
+  .tk-home .tk-header > #tk-mobile-navigation > a {
+    display: flex !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+    white-space: normal !important;
+    border-bottom: 1px solid #edf1f6 !important;
+  }
+}
+
+/* FIX PRIORITAIRE — HAMBURGER VISIBLE JUSQU'A 1199 PX */
+@media screen and (min-width: 650px) and (max-width: 1199px) {
+  .tk-home .tk-header > .tk-menu-toggle {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    order: 1 !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    margin-right: auto !important;
+    z-index: 1005 !important;
+  }
+}
+
+/* PRIORITE MAXIMALE — HAMBURGER DE 650 A 1199 PX */
+@media screen and (min-width: 650px) and (max-width: 1199px) {
+  main.tk-home > header.tk-header > .tk-menu-toggle {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    z-index: 1005 !important;
+  }
+}
+
+/* DESKTOP — RAPPROCHER LE MENU DES ACTIONS LOGIN ET LANGUE */
+@media screen and (min-width: 1200px) {
+  .tk-home .tk-header > #tk-mobile-navigation {
+    flex: 0 1 auto !important;
+    margin-right: 0 !important;
+    gap: 12px !important;
+  }
+
+  .tk-home .tk-header > .tk-header-actions {
+    flex: 0 0 auto !important;
+    margin-left: 8px !important;
+  }
+}
+
+/* DESKTOP — DOUBLER L'ESPACEMENT ENTRE LES LIENS DU MENU */
+@media screen and (min-width: 1200px) {
+  .tk-home .tk-header > #tk-mobile-navigation {
+    gap: 24px !important;
+  }
+}
+
+/* HERO — GRAND TITRE CENTRAL AU-DESSUS DU CONTENU */
+.tk-home .tk-hero {
+  display: grid !important;
+  grid-template-columns: 1.05fr .95fr !important;
+  grid-template-rows: auto 1fr !important;
+  column-gap: 24px !important;
+  row-gap: 22px !important;
+  align-items: center !important;
+}
+
+.tk-home .tk-hero-content .tk-eyebrow {
+  position: relative !important;
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  text-align: center !important;
+  background: none !important;
+  color: #ffdc76 !important;
+  font-size: clamp(26px, 3vw, 38px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  z-index: 5 !important;
+}
+
+.tk-home .tk-hero-content {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
+
+.tk-home .tk-hero-visual {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+}
+
+@media screen and (max-width: 768px) {
+  .tk-home .tk-hero {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto auto !important;
+  }
+
+  .tk-home .tk-hero-content .tk-eyebrow {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    font-size: clamp(22px, 5vw, 30px) !important;
+  }
+
+  .tk-home .tk-hero-content {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  .tk-home .tk-hero-visual {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+  }
+}

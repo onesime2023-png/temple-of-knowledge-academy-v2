@@ -1,0 +1,3 @@
+# Supabase CLI configuration template.
+# Link this project to the intended Supabase project before applying migrations.
+project_id = "temple-of-knowledge-academy"
