@@ -151,8 +151,13 @@ export default function RegisterPage() {
       setPassword("");
       setConfirmPassword("");
 
-    } catch {
-      setError("An unexpected error occurred. Please try again.");
+    } catch (err) {
+      console.error("REGISTRATION_EXCEPTION:", err);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "An unexpected error occurred. Please try again."
+      );
     } finally {
       setLoading(false);
     }

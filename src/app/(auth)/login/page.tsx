@@ -66,22 +66,54 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
 
-      const { error: loginError } =
+      const { data: loginData, error: loginError } =
         await supabase.auth.signInWithPassword({
           email: email.trim().toLowerCase(),
           password,
         });
 
-      if (loginError) {
+      if (loginError || !loginData.user) {
         setError(
           "Connexion impossible. Vérifiez votre adresse e-mail et votre mot de passe."
         );
         return;
       }
 
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", loginData.user.id)
+        .maybeSingle();
+
+      if (profileError || !profile?.role) {
+        setError(
+          "Connexion réussie, mais votre profil ou votre rôle est introuvable. Contactez l'administration."
+        );
+        return;
+      }
+
+      const destinations: Record<string, string> = {
+        admin: "/admin",
+        teacher: "/teacher",
+        learner: "/learner",
+        student: "/learner",
+        parent: "/parent",
+        finance: "/finance",
+        pedagogy: "/pedagogy",
+      };
+
+      const destination = destinations[profile.role];
+
+      if (!destination) {
+        setError(
+          "Votre rôle ne possède pas encore d'espace de connexion configuré."
+        );
+        return;
+      }
+
       setSuccess("Connexion réussie. Redirection en cours...");
 
-      router.replace("/dashboard");
+      router.replace(destination);
       router.refresh();
 
     } catch {
